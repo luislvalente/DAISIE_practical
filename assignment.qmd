@@ -22,14 +22,14 @@ Making use of the knowledge you gathered from DAISIEprep and DAISIE (next steps 
 
 Write a 3-page report of the computer practical.
 
--   Follow the self-guided tutorials of the computer practical and run analyses using DAISIE to answer all of the required [questions](#sec-questions) in an individually written report.
+- Follow the self-guided tutorials of the computer practical and run analyses using DAISIE to answer all of the required [questions](#sec-questions) in an individually written report.
 
--   In your report, briefly describe the methodology used for the analyses of Insula, your main results, and limitations of the analyses.
+- In your report, briefly describe the methodology used for the analyses of Insula, your main results, and limitations of the analyses.
 
--   Format: .doc and .pdf, 2-3 pages, Calibri font (or similar), minimum font size 10.
+- Format: .doc and .pdf, 2-3 pages, Calibri font (or similar), minimum font size 10.
 
--   Include any tables and figures that you think could be relevant (be creative!), as long as they are well explained (including legends) and keep within the 2-3 page limit.
+- Include any tables and figures that you think could be relevant (be creative!), as long as they are well explained (including legends) and keep within the 2-3 page limit.
 
--   Do not include code in the assignment (unless you want to point out something specific with the script).
+- Do not include code in the assignment (unless you want to point out something specific with the script).
 
 **Focus on the interpretation of the results from a biological perspective.**
