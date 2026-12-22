@@ -377,20 +377,23 @@ ul.task-list li input[type="checkbox"] {
 <section id="sec-questions" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-questions"><span class="header-section-number">7.2</span> Questions to answer in your report</h2>
 <p>The aim is to be able to answer the following questions:</p>
-<ol type="A">
-<li>How many times has <em>Insula</em> colonised the Caribbean islands?</li>
-<li>How many times has <em>Insula</em> colonised Jamaica?</li>
-<li>How many radiations have occurred on Jamaica?</li>
-<li>What are the rates of colonisation, speciation and extinction for <em>Insula</em> in Jamaica?</li>
-<li>Is there evidence for diversity-dependence in the <em>Insula</em> species of Jamaica?</li>
-<li>Is there evidence for equilibrium dynamics on the island of Jamaica?</li>
-<li>How has the diversity of <em>Insula</em> on Jamaica changed through time (according to DAISIE simulations)?</li>
-<li>Modify one or two parameters of your choice and run simulations again under those parameters. How does this affect the simulations? Describe.</li>
+<ol type="1">
+<li>How many times has <em>Insula</em> colonised the Caribbean archipelago (as a whole)? How did you reach this conclusion?</li>
+<li>How many times has <em>Insula</em> colonised Jamaica? How did you reach this conclusion?</li>
+<li>How many radiations have occurred on Jamaica? How did you reach this conclusion?</li>
+<li>What are the rates of colonisation, speciation and extinction for <em>Insula</em> in Jamaica? Provide the parameters and explain them briefly.</li>
+<li>Is there evidence for diversity-dependence in the <em>Insula</em> species of Jamaica? Why?</li>
+<li>Is there evidence for equilibrium dynamics on the island of Jamaica? Why?</li>
+<li>How has the diversity of <em>Insula</em> on Jamaica changed through time (according to DAISIE simulations of the best model)?</li>
+<li>Describe how modifying one or two parameters of your choice affects the simulations. Include a figure to show the results of your experimental simulations.</li>
+<li>What do you think are the main limitations of these analyses?</li>
+<li>Are there ambiguous points? For example, analyses or data interpretation that could have been done differently.</li>
+<li>If you wanted to summarize in a sentence the main take-home message of the analyses of <em>Insula</em> you have done (e.g.&nbsp;to explain to a general scientific public), what would it be?</li>
 </ol>
 <p>In sum, you need to load the phylogeny into R, use DAISIEprep to extract the DAISIE datalist. Then, fit DAISIE to that datalist to estimate parameters (extinction, colonisation, speciation, carrying capacity, and simulate islands), and to simulate islands. Make use of the DAISIEprep and DAISIE tutorials as well as the <em>Insula</em> tree, tables and figures provided. With these analyses you will be able to answer all the <a href="#sec-questions">questions</a></p>
 <p>You can find all the relevant data here:</p>
 <ul>
-<li><a href="data/Insula.tre">Insula.tre</a> the phylogenetic tree of <em>Insula</em> (to be loaded into R for analyses, but also visualized using Figtree): note that the species have numbers instead of latin names (Spec 1, Spec 2, etc).</li>
+<li><a href="data/Insula.tre">Insula.tre</a> the phylogenetic tree of <em>Insula</em> (to be loaded into R for analyses, but also visualized using your favourite phylogenetic tree viewer software, e.g.&nbsp;PearTree). Note that the species have numbers instead of latin names (Spec 1, Spec 2, etc).</li>
 </ul>
 <div class="cell">
 <div class="cell-output-display">
@@ -422,7 +425,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><strong>Tips</strong>:</p>
 <p>For the DAISIE analyses use:</p>
-<p><u>Island age:</u> 5 million years</p>
+<p><u>Island age</u>: 5 million years</p>
 <p><u>Mainland pool size</u>: 1000 species</p>
 <p>Don’t forget to add the missing species.</p>
 <p><strong>After the practical, a file with an example of how to run the <em>Insula</em> analyses will be provided, which can be used as a guideline in case you had difficulties completing the practical.</strong></p>
