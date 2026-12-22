@@ -5,7 +5,7 @@ author: Luis Valente, Joshua W. Lambert, Lizzie Roeble
 
 ## Using DAISIEprep pack to extract and format data {#sec-daisieprep}
 
-In this part of the practical, the main features of DAISIEprep are explained. DAISIEprep (Lambert et al. 2023) is an R package that facilitates formatting of data for subsequent use in DAISIE.
+In this part of the practical, the main features of DAISIEprep are explained. DAISIEprep ([Lambert et al. 2023](https://doi.org/10.1016/j.ympev.2025.108324)) is an R package that facilitates formatting of data for subsequent use in DAISIE.
 
 ![](images/DAISIEprep_logo.png){fig-align="center"}
 
@@ -27,7 +27,7 @@ The DAISIEprep tutorial is divided into the following sections:
 
 ## Single Phylogeny Example
 
-In this section we demonstrate a simple example of extracting and formatting data from a single phylogeny. We use a simulated phylogeny, which facilitates explaining how the data is structured.
+In this section we demonstrate a simple example of extracting and formatting data from a single phylogeny. We will use a simulated phylogeny, which facilitates explaining how the data is structured.
 
 ### Load the required packages:
 
@@ -84,7 +84,7 @@ Now we have a phylogeny in the phylo4 format to which we can easily append data.
 
 ### Add distribution information to the tips of the tree
 
-Specify tips corresponding to species from your focal island by specifying that they are endemic and/or non-endemic to the island. In the example below, species Plant_h is found on the island but it not endemic, and species Plant_f and Plant_e are found on the island and are endemic to the island. All other species on the phylogeny are NOT present on the island.
+Specify tips corresponding to species from your focal island by specifying that they are endemic and/or non-endemic to the island. In the example below, species Plant_h is found on the island but is not endemic, and species Plant_f and Plant_e are found on the island and are endemic to the island. All other species on the phylogeny are NOT present on the island.
 
 ```{r}
 island_species <- data.frame(
@@ -102,6 +102,7 @@ endemicity_status <- create_endemicity_status(
   phylo = phylo,
   island_species = island_species
 )
+endemicity_status
 ```
 
 And append this information to the phylogeny object:

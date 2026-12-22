@@ -5,7 +5,7 @@ author: Luis Valente
 
 ## Evolutionary island biogeography using DAISIE {#sec-introduction}
 
-In this practical we will estimate rates of colonisation, speciation and extinction for a (hypothetical) genus of beetles found in the Caribbean. We will then use these estimated rates to simulate how the number of species has changed through time in this taxonomic group. The practical will use mainly the R packages DAISIE and DAISIEprep. We will learn how to interpret and prepare data for analyses using DAISIE, how to fit DAISIE models to phylogenetic data, and how to simulate phylogenies of island communities.
+In this practical we will estimate rates of colonisation, speciation and extinction for a (hypothetical) genus of beetles found in the Caribbean. We will then use these estimated rates to simulate how the number of species has changed through time in this taxonomic group. The practical will use mainly the R packages DAISIE and DAISIEprep. We will learn how to interpret and prepare data for analyses in DAISIE, how to fit DAISIE models to phylogenetic data, and how to simulate phylogenies of island communities.
 
 The practical is divided into 4 main parts (please follow them in this order):
 
