@@ -444,7 +444,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Insula_tree <span class="ot">&lt;-</span> <span class="fu">read.nexus</span>(<span class="st">"data/Insula.tre"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Visualise tree (easier to use Figtree!)</p>
+<p>Visualise tree (easier to use PearTree!)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Insula_tree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -509,42 +509,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">extraction_method =</span> <span class="st">"min"</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>island_tbl_min</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Class:  Island_tbl 
-  clade_name     status missing_species  col_time col_max_age branching_times
-1     Spec_9    endemic               0 0.2892541       FALSE              NA
-2    Spec_19    endemic               0 0.4972437       FALSE    0.207998....
-3    Spec_24 nonendemic               0 0.1694692       FALSE              NA
-4    Spec_25    endemic               0 0.5035954       FALSE    0.165789....
-5    Spec_29    endemic               0 0.1166231       FALSE              NA
-  min_age      species clade_type
-1      NA       Spec_9          1
-2      NA Spec_19,....          1
-3      NA      Spec_24          1
-4      NA Spec_25,....          1
-5      NA      Spec_29          1</code></pre>
-</div>
 </div>
 <p>Extract data from the phylogeny using the ancestral state algorithm</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>phylod <span class="ot">&lt;-</span> <span class="fu">add_asr_node_states</span>(<span class="at">phylod =</span> phylod, <span class="at">asr_method =</span> <span class="st">"mk"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>phylod <span class="ot">&lt;-</span> <span class="fu">add_asr_node_states</span>(<span class="at">phylod =</span> phylod, <span class="at">asr_method =</span> <span class="st">"mk"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in add_asr_node_states(phylod = phylod, asr_method = "mk"): Mk asr
 method selected but rate model not supplied assuming equal-rates (ER)</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_phylod</span>(<span class="at">phylod =</span> phylod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_phylod</span>(<span class="at">phylod =</span> phylod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="answers_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="answers_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>island_tbl_asr <span class="ot">&lt;-</span> <span class="fu">extract_island_species</span>(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">phylod =</span> phylod,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">extraction_method =</span> <span class="st">"asr"</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>island_tbl_asr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>island_tbl_asr <span class="ot">&lt;-</span> <span class="fu">extract_island_species</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">phylod =</span> phylod,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">extraction_method =</span> <span class="st">"asr"</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>island_tbl_asr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Class:  Island_tbl 
   clade_name     status missing_species  col_time col_max_age branching_times
@@ -563,7 +548,7 @@ method selected but rate model not supplied assuming equal-rates (ER)</code></pr
 </div>
 <p>Compare 2 options:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(island_tbl_min,island_tbl_asr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(island_tbl_min,island_tbl_asr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
@@ -573,43 +558,53 @@ method selected but rate model not supplied assuming equal-rates (ER)</code></pr
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="add-missing-species"><span class="header-section-number">8.2.1</span> Add missing species</h3>
 <p>Add missing species “Spec_51”, which is not closely related to any species</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> island_tbl_min</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> <span class="fu">add_island_colonist</span>(</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">island_tbl =</span> island_tbl,</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">clade_name =</span> <span class="st">"Spec_51"</span>,</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">status =</span> <span class="st">"endemic"</span>,</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing_species =</span> <span class="dv">0</span>,</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_time =</span> <span class="cn">NA_real_</span>,</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_max_age =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">branching_times =</span> <span class="cn">NA_real_</span>,</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">min_age =</span> <span class="cn">NA_real_</span>,</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">clade_type =</span> <span class="dv">1</span>,</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">species =</span> <span class="st">"Spec_51"</span></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> island_tbl_min</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> <span class="fu">add_island_colonist</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">island_tbl =</span> island_tbl,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">clade_name =</span> <span class="st">"Spec_51"</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">status =</span> <span class="st">"endemic"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing_species =</span> <span class="dv">0</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_time =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_max_age =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">branching_times =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">min_age =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">clade_type =</span> <span class="dv">1</span>,</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">species =</span> <span class="st">"Spec_51"</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>An alternative</strong> is to set the colonisation time to be younger than the mainland clade it is related to, by setting <code>col_time</code> to the age you choose and setting <code>col_max_age=TRUE</code> to tell DAISIE that is a maximum age for colonisation.</p>
 <p>Add missing species Spec_52, closely related to Spec_42</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> <span class="fu">add_missing_species</span>(</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">island_tbl =</span> island_tbl,</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_missing_species =</span> <span class="dv">1</span>, </span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">species_to_add_to =</span> <span class="st">"Spec_42"</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> <span class="fu">add_missing_species</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">island_tbl =</span> island_tbl,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_missing_species =</span> <span class="dv">1</span>, </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">species_to_add_to =</span> <span class="st">"Spec_42"</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Create DAISIE datalist</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>insula_data_list <span class="ot">&lt;-</span> <span class="fu">create_daisie_data</span>(</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> island_tbl,</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">island_age =</span> <span class="dv">5</span>,</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_mainland_species =</span> <span class="dv">1000</span>,</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">precise_col_time =</span> <span class="cn">TRUE</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>insula_data_list <span class="ot">&lt;-</span> <span class="fu">create_daisie_data</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> island_tbl,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">island_age =</span> <span class="dv">5</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_mainland_species =</span> <span class="dv">1000</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">precise_col_time =</span> <span class="cn">TRUE</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
 <section id="fit-daisie-models-to-data" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="fit-daisie-models-to-data"><span class="header-section-number">8.3</span> Fit DAISIE models to data</h2>
 <p>Fit model with 5 parameters</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fu">DAISIE_ML</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">datalist =</span> insula_data_list,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">initparsopt =</span> <span class="fu">c</span>(<span class="fl">1.5</span>,<span class="fl">1.1</span>,<span class="dv">20</span>,<span class="fl">0.009</span>,<span class="fl">1.1</span>),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ddmodel =</span> <span class="dv">11</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsopt =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">parsfix =</span> <span class="cn">NULL</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsfix =</span> <span class="cn">NULL</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>M1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -626,426 +621,25 @@ method selected but rate model not supplied assuming equal-rates (ER)</code></pr
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">parsfix =</span> <span class="cn">Inf</span>,</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsfix =</span> <span class="dv">3</span>,</span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ddmodel=</span><span class="dv">0</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>1 1.5 1.1 0.009 1.1 -54.8277617222576 initial 
-2 1.55583126550869 1.14098166765228 0.00810120255357054 1.14098166765228 -53.1067259993252 expand 
-3 1.55583126550869 1.14098166765228 0.00810120255357054 1.14098166765228 -53.1067259993252 reflect 
-4 1.50684514755096 1.21110008397587 0.00798896544898995 1.21110008397587 -51.6770053247811 expand 
-5 1.51200365825776 1.30245841365741 0.00723201819580891 1.13793943420251 -49.8527885766908 expand 
-6 1.51200365825776 1.30245841365741 0.00723201819580891 1.13793943420251 -49.8527885766908 reflect 
-7 1.66696335555129 1.39058439967294 0.00559934992485338 1.23817704547485 -47.8898661936626 expand 
-8 1.53312550585897 1.64065695723495 0.0046221129199688 1.33349694440895 -46.0254852813583 expand 
-9 1.53312550585897 1.64065695723495 0.0046221129199688 1.33349694440895 -46.0254852813583 reflect 
-10 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 reflect 
-11 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 reflect 
-12 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 contract inside 
-13 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 contract inside 
-14 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 reflect 
-15 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 reflect 
-16 1.64493814405199 1.75344983395736 0.00389651821906383 1.25439474579154 -45.7019406791074 contract inside 
-17 1.6662361953193 1.75327373118446 0.0038565960857468 1.33389076795141 -45.6052067696351 reflect 
-18 1.54501975045598 1.81321113233889 0.00499492514537649 1.27819348546714 -45.467154194813 expand 
-19 1.54501975045598 1.81321113233889 0.00499492514537649 1.27819348546714 -45.467154194813 contract inside 
-20 1.69411076264253 1.91995333810531 0.00433334111242593 1.24701180299169 -45.0879305217198 expand 
-21 1.69411076264253 1.91995333810531 0.00433334111242593 1.24701180299169 -45.0879305217198 reflect 
-22 1.50866200356924 2.14927202708559 0.00550192480521608 1.23701857871991 -44.8877243751661 expand 
-23 1.55351283920099 2.15789538327083 0.00709035794880811 1.16333749813913 -44.5325621948397 expand 
-24 1.68203098214421 2.58727061658407 0.0061221032298737 1.18424350868856 -43.8761207022439 expand 
-25 1.68203098214421 2.58727061658407 0.0061221032298737 1.18424350868856 -43.8761207022439 reflect 
-26 1.68203098214421 2.58727061658407 0.0061221032298737 1.18424350868856 -43.8761207022439 reflect 
-27 1.73630961633206 3.59963474028425 0.010528506123452 0.944603990182069 -43.1889384189929 expand 
-28 1.73630961633206 3.59963474028425 0.010528506123452 0.944603990182069 -43.1889384189929 reflect 
-29 2.17539426425666 3.45583164827916 0.00740310444945094 0.964149368666952 -42.1714331056295 expand 
-30 2.17539426425666 3.45583164827916 0.00740310444945094 0.964149368666952 -42.1714331056295 reflect 
-31 2.52506466222438 4.09263488159736 0.00900797048025308 0.959539893976561 -41.0689723423467 expand 
-32 3.19576697480683 5.82008071739255 0.0128858970928584 0.686636096924922 -40.2739245865841 expand 
-33 3.19576697480683 5.82008071739255 0.0128858970928584 0.686636096924922 -40.2739245865841 contract inside 
-34 3.64766406010958 4.2488510973937 0.00823457062030108 0.837335645142287 -39.8141053023495 reflect 
-35 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 expand 
-36 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 reflect 
-37 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 reflect 
-38 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 contract inside 
-39 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 reflect 
-40 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 reflect 
-41 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 contract inside 
-42 5.01454727319938 6.26694810670494 0.0139887357082375 0.678225654827648 -37.9501242388758 contract outside 
-43 5.77571443220586 7.92054814562881 0.0161689904960058 0.563749219760416 -37.9386170766789 contract inside 
-44 5.26931811953733 6.3273523659373 0.0152600640137391 0.62115849202058 -37.8677441383841 contract outside 
-45 5.26931811953733 6.3273523659373 0.0152600640137391 0.62115849202058 -37.8677441383841 contract inside 
-46 5.26931811953733 6.3273523659373 0.0152600640137391 0.62115849202058 -37.8677441383841 reflect 
-47 6.46359666941316 8.07386009991155 0.0164977942966409 0.589939618231895 -37.664233840785 reflect 
-48 6.46359666941316 8.07386009991155 0.0164977942966409 0.589939618231895 -37.664233840785 contract inside 
-49 6.46359666941316 8.07386009991155 0.0164977942966409 0.589939618231895 -37.664233840785 reflect 
-50 6.46359666941316 8.07386009991155 0.0164977942966409 0.589939618231895 -37.664233840785 contract inside 
-51 6.46359666941316 8.07386009991155 0.0164977942966409 0.589939618231895 -37.664233840785 contract outside 
-52 6.46359666941316 8.07386009991155 0.0164977942966409 0.589939618231895 -37.664233840785 contract inside 
-53 6.4907614511591 8.23119899569954 0.0171539055612506 0.607193229498731 -37.6346487025486 reflect 
-54 6.4907614511591 8.23119899569954 0.0171539055612506 0.607193229498731 -37.6346487025486 reflect 
-55 6.4907614511591 8.23119899569954 0.0171539055612506 0.607193229498731 -37.6346487025486 reflect 
-56 6.08559514224635 7.49944630877157 0.0162735409003165 0.622937305530847 -37.6176834991162 contract inside 
-57 6.55221244317163 7.86113132357116 0.0169969625537629 0.631253973556919 -37.5977154613359 reflect 
-58 5.94988238610666 7.44775809113897 0.0172631481805257 0.611518988801037 -37.5347288502018 expand 
-59 5.94988238610666 7.44775809113897 0.0172631481805257 0.611518988801037 -37.5347288502018 reflect 
-60 5.94988238610666 7.44775809113897 0.0172631481805257 0.611518988801037 -37.5347288502018 reflect 
-61 5.84588907832621 7.31253905004379 0.0182578161083252 0.651919068423152 -37.4674697477293 expand 
-62 5.84588907832621 7.31253905004379 0.0182578161083252 0.651919068423152 -37.4674697477293 reflect 
-63 5.84588907832621 7.31253905004379 0.0182578161083252 0.651919068423152 -37.4674697477293 reflect 
-64 6.04407264471805 7.6440317490496 0.0201576447233147 0.605012774987942 -37.3655927181781 expand 
-65 6.04407264471805 7.6440317490496 0.0201576447233147 0.605012774987942 -37.3655927181781 reflect 
-66 6.04407264471805 7.6440317490496 0.0201576447233147 0.605012774987942 -37.3655927181781 reflect 
-67 6.04407264471805 7.6440317490496 0.0201576447233147 0.605012774987942 -37.3655927181781 reflect 
-68 6.04407264471805 7.6440317490496 0.0201576447233147 0.605012774987942 -37.3655927181781 reflect 
-69 6.04407264471805 7.6440317490496 0.0201576447233147 0.605012774987942 -37.3655927181781 reflect 
-70 6.32685271059859 8.48225745655954 0.0241502630788657 0.590830305062839 -37.3010641950616 expand 
-71 6.32685271059859 8.48225745655954 0.0241502630788657 0.590830305062839 -37.3010641950616 reflect 
-72 6.32685271059859 8.48225745655954 0.0241502630788657 0.590830305062839 -37.3010641950616 reflect 
-73 6.40785422934673 8.38557954078331 0.025091121557924 0.550492173370532 -37.2478074806266 reflect 
-74 6.40785422934673 8.38557954078331 0.025091121557924 0.550492173370532 -37.2478074806266 reflect 
-75 6.40785422934673 8.38557954078331 0.025091121557924 0.550492173370532 -37.2478074806266 reflect 
-76 6.43732407793026 8.23635822142755 0.0247664494515226 0.583319558155136 -37.2469542601267 contract inside 
-77 6.43732407793026 8.23635822142755 0.0247664494515226 0.583319558155136 -37.2469542601267 reflect 
-78 6.74837651834224 8.80370529159268 0.0270404359669208 0.556512982039065 -37.2436883947389 contract inside 
-79 6.53469096181691 8.44710932413628 0.027143318452234 0.553223801533703 -37.2391544233694 contract inside 
-80 6.53469096181691 8.44710932413628 0.027143318452234 0.553223801533703 -37.2391544233694 contract inside 
-81 6.53469096181691 8.44710932413628 0.027143318452234 0.553223801533703 -37.2391544233694 reflect 
-82 6.4869071039298 8.36836197558554 0.0259420686501763 0.573897962826725 -37.2369614217682 contract inside 
-83 6.60855100622266 8.59674655839275 0.0269429753701939 0.562703209079578 -37.2349598279934 contract inside 
-84 6.60855100622266 8.59674655839275 0.0269429753701939 0.562703209079578 -37.2349598279934 contract inside 
-85 6.60855100622266 8.59674655839275 0.0269429753701939 0.562703209079578 -37.2349598279934 contract inside 
-86 6.48526675281407 8.45094659094165 0.0262384991536803 0.585097866007616 -37.2331138579651 reflect 
-87 6.48526675281407 8.45094659094165 0.0262384991536803 0.585097866007616 -37.2331138579651 reflect 
-88 6.48526675281407 8.45094659094165 0.0262384991536803 0.585097866007616 -37.2331138579651 contract inside 
-89 6.48526675281407 8.45094659094165 0.0262384991536803 0.585097866007616 -37.2331138579651 contract outside 
-90 6.48526675281407 8.45094659094165 0.0262384991536803 0.585097866007616 -37.2331138579651 contract inside 
-91 6.39859034334861 8.37029868740065 0.0267630939469022 0.602714434191539 -37.2317335064925 expand 
-92 6.39859034334861 8.37029868740065 0.0267630939469022 0.602714434191539 -37.2317335064925 reflect 
-93 6.39859034334861 8.37029868740065 0.0267630939469022 0.602714434191539 -37.2317335064925 reflect 
-94 6.39859034334861 8.37029868740065 0.0267630939469022 0.602714434191539 -37.2317335064925 contract outside 
-95 6.39859034334861 8.37029868740065 0.0267630939469022 0.602714434191539 -37.2317335064925 reflect 
-96 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 expand 
-97 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 contract inside 
-98 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 reflect 
-99 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 reflect 
-100 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 reflect 
-101 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 contract inside 
-102 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 contract inside 
-103 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 reflect 
-104 6.47697297329089 8.48692004346858 0.0269678761561033 0.615287712290954 -37.2293141815801 reflect 
-105 6.47849209645142 8.52818875417609 0.0271167514751623 0.636887298541373 -37.2286075719156 expand 
-106 6.47849209645142 8.52818875417609 0.0271167514751623 0.636887298541373 -37.2286075719156 reflect 
-107 6.47849209645142 8.52818875417609 0.0271167514751623 0.636887298541373 -37.2286075719156 reflect 
-108 6.4176384776881 8.45661281107965 0.027207020093879 0.6570015101262 -37.226721182454 expand 
-109 6.4176384776881 8.45661281107965 0.027207020093879 0.6570015101262 -37.226721182454 reflect 
-110 6.4176384776881 8.45661281107965 0.027207020093879 0.6570015101262 -37.226721182454 reflect 
-111 6.43237773476416 8.5114443680679 0.0275403864856506 0.677578924427697 -37.2266576131537 reflect 
-112 6.33957232254247 8.4117063946484 0.0273376223830147 0.699260962671035 -37.2261100417725 reflect 
-113 6.52385425930342 8.57110591016669 0.027172207207585 0.682463853529027 -37.2240435048985 expand 
-114 6.52385425930342 8.57110591016669 0.027172207207585 0.682463853529027 -37.2240435048985 reflect 
-115 6.44993348557146 8.56828088917895 0.0279323660442534 0.753880944185403 -37.2224575175872 expand 
-116 6.43349097816011 8.50003219860789 0.0275591403151912 0.768285333995697 -37.2171386298552 expand 
-117 6.43349097816011 8.50003219860789 0.0275591403151912 0.768285333995697 -37.2171386298552 reflect 
-118 6.43349097816011 8.50003219860789 0.0275591403151912 0.768285333995697 -37.2171386298552 reflect 
-119 6.47610947558987 8.6454332143527 0.0288160088768219 0.952505144366552 -37.2129016010025 expand 
-120 6.64705120213803 8.70993230955974 0.0279559705882006 0.9339893977069 -37.2073475951789 expand 
-121 6.4413154295673 8.58615683854681 0.0281546573685476 1.11570968753689 -37.1958316677052 expand 
-122 6.4413154295673 8.58615683854681 0.0281546573685476 1.11570968753689 -37.1958316677052 reflect 
-123 6.6256129374185 8.88110994189027 0.0301227498489354 1.85395586559652 -37.192207866945 expand 
-124 6.65087766960505 8.75398565326865 0.0285831456033601 1.97817447007387 -37.1668140369951 expand 
-125 6.65087766960505 8.75398565326865 0.0285831456033601 1.97817447007387 -37.1668140369951 reflect 
-126 6.65087766960505 8.75398565326865 0.0285831456033601 1.97817447007387 -37.1668140369951 reflect 
-127 6.65087766960505 8.75398565326865 0.0285831456033601 1.97817447007387 -37.1668140369951 contract inside 
-128 6.42512757384824 8.50820424013879 0.0274272509780059 2.837909553623 -37.1378438107047 expand 
-129 6.42512757384824 8.50820424013879 0.0274272509780059 2.837909553623 -37.1378438107047 reflect 
-130 6.42512757384824 8.50820424013879 0.0274272509780059 2.837909553623 -37.1378438107047 reflect 
-131 6.42512757384824 8.50820424013879 0.0274272509780059 2.837909553623 -37.1378438107047 reflect 
-132 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 expand 
-133 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 contract inside 
-134 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 reflect 
-135 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 reflect 
-136 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 reflect 
-137 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 contract inside 
-138 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 contract inside 
-139 6.01420564546972 7.9212700168594 0.0246603759654059 3.14993736657702 -37.1110285251385 reflect 
-140 5.83201705991494 7.74922302714163 0.0247869253122109 3.59648973651127 -37.1102947568175 reflect 
-141 5.88531922523027 7.83136784827291 0.0250180066089683 2.96171805091201 -37.1095102334597 contract inside 
-142 5.97071328365268 7.95209370422994 0.0255858590512956 3.16667843589293 -37.1093629509787 contract inside 
-143 6.04106569288932 7.98273895529098 0.0256440136659615 3.02228307286257 -37.1092340740104 reflect 
-144 6.04106569288932 7.98273895529098 0.0256440136659615 3.02228307286257 -37.1092340740104 reflect 
-145 5.88366022573609 7.82384409243093 0.0251564502614612 3.32529321413508 -37.1080494761244 contract inside 
-146 5.88366022573609 7.82384409243093 0.0251564502614612 3.32529321413508 -37.1080494761244 contract inside 
-147 5.88366022573609 7.82384409243093 0.0251564502614612 3.32529321413508 -37.1080494761244 contract inside 
-148 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 reflect 
-149 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 contract inside 
-150 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 reflect 
-151 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 reflect 
-152 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 contract inside 
-153 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 contract outside 
-154 5.89766547371168 7.81850240450876 0.0252452995940007 3.10865659590763 -37.1075903545748 reflect 
-155 5.90984089057484 7.82169752487296 0.0251728832640603 3.24243058991745 -37.1074965391518 contract inside 
-156 5.88874507372876 7.80687745737201 0.0252308147582124 3.24787940056375 -37.1074813215842 contract inside 
-157 5.88874507372876 7.80687745737201 0.0252308147582124 3.24787940056375 -37.1074813215842 reflect 
-158 5.90481803307253 7.83087531644753 0.025229563795193 3.2146550588266 -37.1074677133324 contract inside 
-159 5.90060629217074 7.82270905373094 0.0252575935333947 3.16427412360529 -37.1074536738717 contract inside 
-160 5.90060629217074 7.82270905373094 0.0252575935333947 3.16427412360529 -37.1074536738717 contract inside 
-161 5.90492393353332 7.82270114857897 0.0252179990421377 3.22427320493155 -37.1074424310985 contract inside 
-162 5.90492393353332 7.82270114857897 0.0252179990421377 3.22427320493155 -37.1074424310985 contract inside 
-163 5.90492393353332 7.82270114857897 0.0252179990421377 3.22427320493155 -37.1074424310985 reflect 
-164 5.90492393353332 7.82270114857897 0.0252179990421377 3.22427320493155 -37.1074424310985 reflect 
-165 5.90492393353332 7.82270114857897 0.0252179990421377 3.22427320493155 -37.1074424310985 reflect 
-166 5.89743749510682 7.81280051181667 0.0251963813286613 3.20470619344638 -37.1074360482873 contract inside 
-167 5.89743749510682 7.81280051181667 0.0251963813286613 3.20470619344638 -37.1074360482873 reflect 
-168 5.90021171029423 7.82059515177644 0.0252498676860967 3.18762956906747 -37.1074326510354 contract inside 
-169 5.90021171029423 7.82059515177644 0.0252498676860967 3.18762956906747 -37.1074326510354 contract inside 
-170 5.90021171029423 7.82059515177644 0.0252498676860967 3.18762956906747 -37.1074326510354 reflect 
-171 5.90280278834332 7.82057597020922 0.0252258965151589 3.2093719723295 -37.1074300305033 contract inside 
-172 5.90280278834332 7.82057597020922 0.0252258965151589 3.2093719723295 -37.1074300305033 reflect 
-173 5.90716815662214 7.82516393645275 0.025223159525375 3.18324386389609 -37.1074299289526 reflect 
-174 5.90520084504054 7.82487643278201 0.0252579511715375 3.1890330624403 -37.1074283996813 contract inside 
-175 5.90520084504054 7.82487643278201 0.0252579511715375 3.1890330624403 -37.1074283996813 reflect 
-176 5.90520084504054 7.82487643278201 0.0252579511715375 3.1890330624403 -37.1074283996813 reflect 
-177 5.90435496172798 7.82469709661135 0.02524624249814 3.19791662782735 -37.1074272890545 contract inside 
-178 5.90435496172798 7.82469709661135 0.02524624249814 3.19791662782735 -37.1074272890545 contract inside 
-179 5.90434300395622 7.82281796903292 0.0252332896935188 3.20080539591313 -37.107427087924 contract inside 
-180 5.90434300395622 7.82281796903292 0.0252332896935188 3.20080539591313 -37.107427087924 contract inside 
-181 5.9053107298373 7.82466831576538 0.0252474878419699 3.19296189867349 -37.1074268454838 contract inside 
-182 5.9059287452591 7.82487874453567 0.0252377155919543 3.19717138248631 -37.1074267321095 contract inside 
-183 5.90489680800054 7.82449653220395 0.0252420812889472 3.19656640953968 -37.1074266538489 contract inside 
-184 5.90564623006539 7.82451725250195 0.0252366655061576 3.19340722715192 -37.1074265932152 contract inside 
-185 5.90564623006539 7.82451725250195 0.0252366655061576 3.19340722715192 -37.1074265932152 contract inside 
-186 5.90532610534758 7.82453683647136 0.0252429440222166 3.19461228289349 -37.1074265815383 contract inside 
-187 5.90482194156912 7.82404049042246 0.0252407032275013 3.19485100036425 -37.1074265470962 contract outside 
-188 5.90503446043462 7.82435120394134 0.0252407220591404 3.19588078514496 -37.1074265459284 contract inside 
-189 5.90505071234569 7.82404520671358 0.0252386986480286 3.19630002996351 -37.1074265368451 contract inside 
-190 5.90535225265962 7.82438033879637 0.0252387162424875 3.19440882810647 -37.1074265225703 contract inside 
-191 5.90480358759191 7.8238718025922 0.0252364760848033 3.19610802919132 -37.1074265218036 reflect 
-192 5.90494109260769 7.82410131122884 0.0252396782409329 3.19526260257998 -37.1074265186766 contract inside 
-193 5.90494109260769 7.82410131122884 0.0252396782409329 3.19526260257998 -37.1074265186766 reflect 
-194 5.90502574120618 7.82405298323046 0.0252372505952451 3.1947018880748 -37.1074265105955 contract outside 
-195 5.90503500647847 7.82397486702384 0.0252370464221722 3.19513949499923 -37.1074265102945 contract inside 
-196 5.90515179837251 7.82419028538753 0.0252381645381083 3.19485583734631 -37.1074265086201 contract inside 
-197 5.90492099622532 7.82397583058285 0.025237255515841 3.19554891209012 -37.1074265071785 contract inside 
-198 5.90492099622532 7.82397583058285 0.025237255515841 3.19554891209012 -37.1074265071785 contract inside 
-199 5.90502475001025 7.82405347665452 0.0252375028260186 3.19493921055488 -37.1074265067726 contract inside 
-200 5.90501428883606 7.82412300137801 0.0252382805264053 3.1951199816829 -37.1074265064698 contract outside 
-201 5.90506930725376 7.82412354321574 0.0252380313465631 3.19502417571165 -37.1074265060292 contract inside 
-202 5.90506930725376 7.82412354321574 0.0252380313465631 3.19502417571165 -37.1074265060292 reflect 
-203 5.90497746989875 7.82403329553861 0.0252374772645278 3.19530411950485 -37.1074265053323 contract inside 
-204 5.90497746989875 7.82403329553861 0.0252374772645278 3.19530411950485 -37.1074265053323 contract inside 
-205 5.90497746989875 7.82403329553861 0.0252374772645278 3.19530411950485 -37.1074265053323 reflect 
-206 5.90497746989875 7.82403329553861 0.0252374772645278 3.19530411950485 -37.1074265053323 reflect 
-207 5.90502169490426 7.82409695786877 0.025237812922445 3.19526564541317 -37.107426505297 contract inside 
-208 5.90504139483537 7.82409389048715 0.0252377548782133 3.1951340792683 -37.1074265052377 contract inside 
-209 5.90504139483537 7.82409389048715 0.0252377548782133 3.1951340792683 -37.1074265052377 contract outside 
-210 5.90500644365618 7.82407924082757 0.0252378684658645 3.1952651935468 -37.1074265052236 contract outside 
-211 5.90499857834176 7.82406100058643 0.0252376440498145 3.1952565016151 -37.1074265051408 contract inside 
-212 5.90499857834176 7.82406100058643 0.0252376440498145 3.1952565016151 -37.1074265051408 reflect 
-213 5.90501705429025 7.82406356943905 0.0252376887786073 3.19523103875352 -37.1074265051062 reflect 
-214 5.90502422198754 7.82408023097006 0.0252377431398319 3.19517957488252 -37.1074265051059 contract inside 
-215 5.90500896872725 7.82407302992448 0.0252377842678994 3.19523442999744 -37.1074265051022 contract inside 
-216 5.90500916322911 7.82406596643658 0.0252377196852898 3.19518646973967 -37.1074265050986 contract inside 
-217 5.90500671518767 7.82406584988442 0.0252376890088582 3.19523218976379 -37.1074265050743 contract inside 
-218 5.90500671518767 7.82406584988442 0.0252376890088582 3.19523218976379 -37.1074265050743 contract inside 
-219 5.90500671518767 7.82406584988442 0.0252376890088582 3.19523218976379 -37.1074265050743 reflect 
-220 5.90500671518767 7.82406584988442 0.0252376890088582 3.19523218976379 -37.1074265050743 reflect 
-221 5.90500671518767 7.82406584988442 0.0252376890088582 3.19523218976379 -37.1074265050743 contract inside 
-222 5.90500574386155 7.82405982210547 0.0252376635447279 3.19524414637429 -37.1074265050719 contract outside 
-223 5.90500568488624 7.82405886494504 0.0252376604352053 3.19522288601663 -37.1074265050673 contract inside 
-224 5.90500568488624 7.82405886494504 0.0252376604352053 3.19522288601663 -37.1074265050673 reflect 
-225 5.9050113872052 7.8240650649745 0.0252376903089451 3.19522527991692 -37.1074265050669 contract inside 
-226 5.9050113872052 7.8240650649745 0.0252376903089451 3.19522527991692 -37.1074265050669 contract inside 
-227 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 contract outside 
-228 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 reflect 
-229 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 contract inside 
-230 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 contract inside 
-231 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 reflect 
-232 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 shrink 
-233 5.90500440009163 7.82405982260451 0.0252376781490924 3.19523382929662 -37.1074265050613 reflect 
-234 5.90500540554546 7.82405960404216 0.0252376742308716 3.19522841239912 -37.1074265050609 reflect 
-235 5.90500540554546 7.82405960404216 0.0252376742308716 3.19522841239912 -37.1074265050609 shrink 
-236 5.90500540554546 7.82405960404216 0.0252376742308716 3.19522841239912 -37.1074265050609 reflect 
-237 5.90500540554546 7.82405960404216 0.0252376742308716 3.19522841239912 -37.1074265050609 contract inside 
-238 5.9050053983466 7.82406002434278 0.025237677287721 3.19522921257183 -37.1074265050603 contract inside 
-239 5.9050053983466 7.82406002434278 0.025237677287721 3.19522921257183 -37.1074265050603 shrink 
-The maximum likelihood is: -37.1074265050603.
-The corresponding parameters are: 5.905005 7.82406 0.02523768 3.195229</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>M2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  lambda_c      mu   K      gamma lambda_a    loglik df conv
-1 5.905005 7.82406 Inf 0.02523768 3.195229 -37.10743  4    0</code></pre>
-</div>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>M2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Fit model with no anagenesis (optional)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>M3 <span class="ot">&lt;-</span> <span class="fu">DAISIE_ML</span>(</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">datalist =</span> insula_data_list,</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">initparsopt =</span> <span class="fu">c</span>(<span class="fl">1.5</span>,<span class="fl">1.1</span>,<span class="fl">0.009</span>),</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsopt =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">parsfix =</span> <span class="fu">c</span>(<span class="cn">Inf</span>,<span class="dv">0</span>),</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsfix =</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>),</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ddmodel=</span><span class="dv">0</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>1 1.5 1.1 0.009 -58.1231010863181 initial 
-2 1.575 1.155 0.00810120255357054 -56.1738173146096 expand 
-3 1.42924528301887 1.21295843520782 0.00810120255357054 -54.8225613817724 expand 
-4 1.5 1.33875968992248 0.00720400494437577 -52.4107485233054 expand 
-5 1.5 1.40718085106383 0.00541439218202458 -50.549481832002 expand 
-6 1.29910714285714 1.72620481927711 0.00452196853888259 -49.5330830815726 expand 
-7 1.42924528301887 1.8196261682243 0.00333453184258484 -49.3026633397034 reflect 
-8 1.42924528301887 1.8196261682243 0.00333453184258484 -49.3026633397034 contract inside 
-9 1.42924528301887 1.8196261682243 0.00333453184258484 -49.3026633397034 reflect 
-10 1.39411157024793 1.64821196358908 0.00483028143925899 -49.2760068081276 contract inside 
-11 1.39411157024793 1.64821196358908 0.00483028143925899 -49.2760068081276 contract inside 
-12 1.57547694017411 1.86508001641362 0.00308384368195098 -48.757640232883 expand 
-13 1.77822177822178 1.62785095972902 0.00332171992090304 -48.642196738521 expand 
-14 1.77822177822178 1.62785095972902 0.00332171992090304 -48.642196738521 reflect 
-15 2.07814344746163 1.74416454559066 0.00221320373205991 -48.4963764106531 reflect 
-16 1.70847310897089 1.75798060102951 0.0031566177674595 -48.4481007200453 contract inside 
-17 1.78953390743534 1.65730406538772 0.00352566490436454 -48.447904094655 contract inside 
-18 1.92596152597192 1.81686758989604 0.00260824892169038 -48.1957932802919 reflect 
-19 1.92596152597192 1.81686758989604 0.00260824892169038 -48.1957932802919 contract outside 
-20 1.99290904525218 1.69609173327885 0.0033591736805796 -48.0854078141235 expand 
-21 2.01913117601648 1.95841340441463 0.00245540404811248 -47.8614560901657 expand 
-22 2.01913117601648 1.95841340441463 0.00245540404811248 -47.8614560901657 reflect 
-23 2.55972406440326 1.91159145471923 0.00267415391654447 -47.2698639129525 expand 
-24 2.55972406440326 1.91159145471923 0.00267415391654447 -47.2698639129525 contract inside 
-25 2.55972406440326 1.91159145471923 0.00267415391654447 -47.2698639129525 reflect 
-26 2.55972406440326 1.91159145471923 0.00267415391654447 -47.2698639129525 contract outside 
-27 2.84948649436903 2.00649516364097 0.00335847441768822 -46.9213500777622 expand 
-28 2.67567623428977 2.18292127291418 0.00293306267362058 -46.2976616508002 expand 
-29 2.67567623428977 2.18292127291418 0.00293306267362058 -46.2976616508002 reflect 
-30 3.53607945252445 2.37567768804956 0.00332923178983872 -46.2200545771883 reflect 
-31 4.17617144654591 2.87695207922471 0.00225938966135987 -45.8225357100212 expand 
-32 3.07750839747724 3.11771033031372 0.00309432698647363 -44.2563450118698 expand 
-33 3.07750839747724 3.11771033031372 0.00309432698647363 -44.2563450118698 reflect 
-34 3.07750839747724 3.11771033031372 0.00309432698647363 -44.2563450118698 reflect 
-35 3.90240467638053 4.87018635010117 0.00313618956799002 -43.6303880762126 reflect 
-36 3.90240467638053 4.87018635010117 0.00313618956799002 -43.6303880762126 contract inside 
-37 3.12891896475371 3.31710926465939 0.00389348989202591 -43.3096419081465 reflect 
-38 4.61105370001263 5.10839915273373 0.00347392219185265 -42.5433120428235 reflect 
-39 4.61105370001263 5.10839915273373 0.00347392219185265 -42.5433120428235 reflect 
-40 3.39007853477421 3.85289170818656 0.0045628894200197 -42.2798079307991 reflect 
-41 3.39007853477421 3.85289170818656 0.0045628894200197 -42.2798079307991 contract inside 
-42 3.39007853477421 3.85289170818656 0.0045628894200197 -42.2798079307991 reflect 
-43 5.00547190344496 5.5050893422178 0.00406779958861174 -41.8227008992582 reflect 
-44 5.00547190344496 5.5050893422178 0.00406779958861174 -41.8227008992582 contract inside 
-45 3.51662211674979 4.29988140323856 0.00579502837398426 -41.3286846331982 expand 
-46 3.51662211674979 4.29988140323856 0.00579502837398426 -41.3286846331982 reflect 
-47 4.74639036950585 5.4019642568364 0.00639750575579498 -40.2188097800364 expand 
-48 4.74639036950585 5.4019642568364 0.00639750575579498 -40.2188097800364 reflect 
-49 4.74639036950585 5.4019642568364 0.00639750575579498 -40.2188097800364 reflect 
-50 4.74639036950585 5.4019642568364 0.00639750575579498 -40.2188097800364 reflect 
-51 4.51651151870855 5.30346370701457 0.0104049212624224 -39.0624813366357 expand 
-52 4.51651151870855 5.30346370701457 0.0104049212624224 -39.0624813366357 reflect 
-53 4.51651151870855 5.30346370701457 0.0104049212624224 -39.0624813366357 reflect 
-54 7.99222899647234 9.22722011807535 0.0119790108537519 -38.8329912420462 reflect 
-55 7.99222899647234 9.22722011807535 0.0119790108537519 -38.8329912420462 reflect 
-56 4.75838543330074 5.68973224046871 0.0144740792626003 -38.4264416302511 reflect 
-57 4.75838543330074 5.68973224046871 0.0144740792626003 -38.4264416302511 reflect 
-58 4.75838543330074 5.68973224046871 0.0144740792626003 -38.4264416302511 reflect 
-59 4.75838543330074 5.68973224046871 0.0144740792626003 -38.4264416302511 reflect 
-60 5.28004043255844 6.58178163671462 0.0183105111378905 -37.7869086220031 reflect 
-61 5.28004043255844 6.58178163671462 0.0183105111378905 -37.7869086220031 contract inside 
-62 5.28004043255844 6.58178163671462 0.0183105111378905 -37.7869086220031 reflect 
-63 7.7314527622378 9.5555291656837 0.0192872363658555 -37.7722394564903 reflect 
-64 5.74870412061598 7.72740827032687 0.0181530416150382 -37.7140925563231 contract outside 
-65 6.9175378340412 8.59249864439631 0.024773064770505 -37.3456565546963 expand 
-66 6.9175378340412 8.59249864439631 0.024773064770505 -37.3456565546963 contract inside 
-67 6.9175378340412 8.59249864439631 0.024773064770505 -37.3456565546963 contract outside 
-68 6.9175378340412 8.59249864439631 0.024773064770505 -37.3456565546963 contract outside 
-69 6.9175378340412 8.59249864439631 0.024773064770505 -37.3456565546963 reflect 
-70 6.9175378340412 8.59249864439631 0.024773064770505 -37.3456565546963 contract inside 
-71 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 reflect 
-72 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 reflect 
-73 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 contract inside 
-74 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 contract inside 
-75 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 reflect 
-76 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 reflect 
-77 6.68396937107929 8.61662690882717 0.0264848487323991 -37.3027453083975 contract outside 
-78 6.84393524425886 8.91147938528789 0.0282559068083316 -37.3024957347889 contract inside 
-79 6.84393524425886 8.91147938528789 0.0282559068083316 -37.3024957347889 contract inside 
-80 6.71550053145915 8.77191262807303 0.0280432571876178 -37.3013436306476 contract inside 
-81 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 contract inside 
-82 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 reflect 
-83 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 reflect 
-84 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 contract inside 
-85 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 contract inside 
-86 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 contract inside 
-87 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 reflect 
-88 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 reflect 
-89 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 reflect 
-90 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 contract inside 
-91 6.72923600362543 8.71989606095568 0.0273705251281549 -37.3001600761491 contract outside 
-92 6.75778180738112 8.76822964915149 0.0276385620146794 -37.3001507008272 contract inside 
-93 6.75519483229875 8.74878259067306 0.0274362388903556 -37.3001398742572 contract outside 
-94 6.73054356746927 8.73302784180334 0.027405709871904 -37.3001114131037 reflect 
-95 6.73851714247072 8.73492082190297 0.0274320054859072 -37.3001065904841 contract inside 
-96 6.74958469884138 8.75354546136611 0.0275315954936647 -37.3000974844867 contract inside 
-97 6.74958469884138 8.75354546136611 0.0275315954936647 -37.3000974844867 contract outside 
-98 6.73523860138768 8.73731071923271 0.027441208374161 -37.3000951369486 contract inside 
-99 6.73868145979539 8.73865645820328 0.0274558907914719 -37.30009362008 contract inside 
-100 6.73644741680152 8.73975540362336 0.0274713809837877 -37.3000916877427 contract inside 
-101 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 contract inside 
-102 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 reflect 
-103 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 reflect 
-104 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 reflect 
-105 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 contract inside 
-106 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 reflect 
-107 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 contract inside 
-108 6.7431815113044 8.74605402665844 0.0274938763133149 -37.3000891713242 contract outside 
-109 6.74084460583379 8.74322608283302 0.027477455992093 -37.3000889390851 reflect 
-110 6.74389013397345 8.7473047870409 0.027493392521941 -37.3000887893553 reflect 
-111 6.74174791134401 8.74550973640662 0.0274916566191596 -37.3000885784729 contract inside 
-112 6.74114010392697 8.74463924180395 0.0274811270887165 -37.3000884310841 reflect 
-113 6.74114010392697 8.74463924180395 0.0274811270887165 -37.3000884310841 contract inside 
-114 6.74114010392697 8.74463924180395 0.0274811270887165 -37.3000884310841 contract inside 
-115 6.74114010392697 8.74463924180395 0.0274811270887165 -37.3000884310841 reflect 
-116 6.74222239536762 8.74574424079411 0.0274821441703007 -37.3000883189217 reflect 
-117 6.74222239536762 8.74574424079411 0.0274821441703007 -37.3000883189217 contract inside 
-118 6.74222239536762 8.74574424079411 0.0274821441703007 -37.3000883189217 contract inside 
-119 6.74222239536762 8.74574424079411 0.0274821441703007 -37.3000883189217 contract outside 
-120 6.74209011670842 8.74534808529008 0.0274816566713157 -37.300088315859 contract inside 
-121 6.74225137003737 8.74559762799243 0.0274835093799411 -37.3000883114269 contract inside 
-122 6.74237851089423 8.74569395037451 0.0274826760259917 -37.3000883110647 contract inside 
-123 6.74223119638109 8.7456453955809 0.0274823790976921 -37.3000883066849 contract inside 
-124 6.74223119638109 8.7456453955809 0.0274823790976921 -37.3000883066849 contract outside 
-125 6.74223119638109 8.7456453955809 0.0274823790976921 -37.3000883066849 contract inside 
-126 6.74223119638109 8.7456453955809 0.0274823790976921 -37.3000883066849 reflect 
-127 6.74223119638109 8.7456453955809 0.0274823790976921 -37.3000883066849 reflect 
-128 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 contract inside 
-129 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 contract outside 
-130 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 contract inside 
-131 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 contract inside 
-132 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 reflect 
-133 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 contract inside 
-134 6.74224119222627 8.74564187547774 0.0274829485940208 -37.3000883056586 contract inside 
-135 6.74225804227086 8.74567489989948 0.0274829723786285 -37.3000883056126 contract outside 
-136 6.74223885958031 8.74565870926737 0.0274829164938901 -37.3000883055908 contract inside 
-137 6.74223975533987 8.74565443839621 0.0274828666123764 -37.3000883055777 contract inside 
-138 6.74224337230599 8.74565227898428 0.0274829335444918 -37.3000883055756 contract inside 
-139 6.74223197250618 8.74564526340313 0.027482872136067 -37.3000883055607 contract outside 
-140 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 contract outside 
-141 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 contract inside 
-142 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 contract inside 
-143 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 contract outside 
-144 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 contract inside 
-145 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 reflect 
-146 6.7422381202815 8.74564663576075 0.0274828778995217 -37.3000883055584 shrink 
-The maximum likelihood is: -37.3000883055584.
-The corresponding parameters are: 6.742238 8.745647 0.02748288</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>M3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  lambda_c       mu   K      gamma lambda_a    loglik df conv
-1 6.742238 8.745647 Inf 0.02748288        0 -37.30009  3    0</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>M3 <span class="ot">&lt;-</span> <span class="fu">DAISIE_ML</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">datalist =</span> insula_data_list,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">initparsopt =</span> <span class="fu">c</span>(<span class="fl">1.5</span>,<span class="fl">1.1</span>,<span class="fl">0.009</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsopt =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>),</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">parsfix =</span> <span class="fu">c</span>(<span class="cn">Inf</span>,<span class="dv">0</span>),</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">idparsfix =</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>),</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ddmodel=</span><span class="dv">0</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>M3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Save model results in a table</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>model_results <span class="ot">&lt;-</span> <span class="fu">rbind</span>(M1,M2,M3)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>model_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>model_results <span class="ot">&lt;-</span> <span class="fu">rbind</span>(M1,M2,M3)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>model_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  lambda_c       mu        K      gamma     lambda_a    loglik df conv
 1 8.025947 7.231271 16.47932 0.01017329 1.017602e-12 -39.41726  5    0
@@ -1055,16 +649,16 @@ The corresponding parameters are: 6.742238 8.745647 0.02748288</code></pre>
 </div>
 <p>Create AIC function for model comparison</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>AIC_compare <span class="ot">&lt;-</span> <span class="cf">function</span>(LogLik,k){</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  aic <span class="ot">&lt;-</span> (<span class="dv">2</span> <span class="sc">*</span> k) <span class="sc">-</span> (<span class="dv">2</span> <span class="sc">*</span> LogLik)</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(aic)</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>AIC_compare <span class="ot">&lt;-</span> <span class="cf">function</span>(LogLik,k){</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  aic <span class="ot">&lt;-</span> (<span class="dv">2</span> <span class="sc">*</span> k) <span class="sc">-</span> (<span class="dv">2</span> <span class="sc">*</span> LogLik)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(aic)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Compute AIC for all the models</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>AICs <span class="ot">&lt;-</span> <span class="fu">AIC_compare</span>(<span class="fu">c</span>(M1<span class="sc">$</span>loglik,M2<span class="sc">$</span>loglik,M3<span class="sc">$</span>loglik),<span class="fu">c</span>(M1<span class="sc">$</span>df,M2<span class="sc">$</span>df,M3<span class="sc">$</span>df))</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(AICs) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'M1'</span>,<span class="st">'M2'</span>,<span class="st">'M3'</span>)</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>AICs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>AICs <span class="ot">&lt;-</span> <span class="fu">AIC_compare</span>(<span class="fu">c</span>(M1<span class="sc">$</span>loglik,M2<span class="sc">$</span>loglik,M3<span class="sc">$</span>loglik),<span class="fu">c</span>(M1<span class="sc">$</span>df,M2<span class="sc">$</span>df,M3<span class="sc">$</span>df))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(AICs) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'M1'</span>,<span class="st">'M2'</span>,<span class="st">'M3'</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>AICs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      M1       M2       M3 
 88.83453 82.21485 80.60018 </code></pre>
@@ -1076,21 +670,21 @@ The corresponding parameters are: 6.742238 8.745647 0.02748288</code></pre>
 <h2 data-number="8.4" class="anchored" data-anchor-id="simulate-islands-based-on-parameters-from-preferred-model"><span class="header-section-number">8.4</span> Simulate islands based on parameters from preferred model</h2>
 <p>Run simulations</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>Insula_sims <span class="ot">&lt;-</span> <span class="fu">DAISIE_sim</span>(</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">time =</span> <span class="dv">5</span>,</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">M =</span> <span class="dv">1000</span>,</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pars =</span> <span class="fu">as.numeric</span>(M3[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]),</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">replicates =</span> <span class="dv">100</span>,</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="dv">1</span>,</span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot_sims =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>Insula_sims <span class="ot">&lt;-</span> <span class="fu">DAISIE_sim</span>(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">time =</span> <span class="dv">5</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">M =</span> <span class="dv">1000</span>,</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pars =</span> <span class="fu">as.numeric</span>(M3[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]),</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">replicates =</span> <span class="dv">100</span>,</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="dv">1</span>,</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot_sims =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Plot simulations</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DAISIE_plot_sims</span>(Insula_sims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DAISIE_plot_sims</span>(Insula_sims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="answers_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="answers_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
