@@ -171,7 +171,7 @@ The output gives the ML parameters values, the loglikelihood, and the number of 
 
 #### Fit model with no carrying-capacity (M2)
 
-As you can see above, the value of K in M1 is very high (hundreds of thousands of species). This suggest that there may be no upper bound to diversity (so K is in fact infinite). So let's try a model without K as a free parameter.
+As you can see above, the value of K in M1 is very high (hundreds of thousands of species). This suggests that there may be no upper bound to diversity (so K is in fact infinite). So let's try a model without K as a free parameter.
 
 The second model (M2) is just like M1, but we will fix K to be infinite. In comparison to M1, we now remove the 3rd parameter (carrying capacity) from the `initparsopt` and `idparsopt` settings. So we now have only parameters 1,2,4 and 5. We fix the parameter number 3 to `Inf` (carrying capacity K fixed to infinite):
 

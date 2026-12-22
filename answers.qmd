@@ -153,8 +153,8 @@ insula_data_list <- create_daisie_data(
 
 Fit model with 5 parameters
 
-```{r M1, message=FALSE, warning=FALSE, cache=TRUE}
-
+```{r M1, cache=TRUE, results="hide"}
+#| include: false
 M1 <- DAISIE_ML(
   datalist = insula_data_list,
   initparsopt = c(1.5,1.1,20,0.009,1.1),
@@ -163,10 +163,13 @@ M1 <- DAISIE_ML(
   parsfix = NULL,
   idparsfix = NULL
 )
+```
+
+```{r}
 M1
 ```
 
-Fit model with no carrying capacity
+Fit model with no carrying capacity (optional)
 
 ```{r M2, message=FALSE, warning=FALSE, cache=TRUE}
 
