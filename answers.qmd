@@ -34,20 +34,20 @@ Look in the [checklist](data/Insula_checklist.xlsx) to see which species occur o
 
 ```{r}
 island_species <- data.frame(
-  tip_labels = c("Spec_29",
-                 "Spec_48",
-                 "Spec_47",
-                 "Spec_38",
-                 "Spec_43",
-                 "Spec_42",
-                 "Spec_39",
-                 "Spec_33",
-                 "Spec_26",
+  tip_labels = c("Spec_9",
                  "Spec_19",
-                 "Spec_41",
-                 "Spec_40",
                  "Spec_25",
-                 "Spec_9",
+                 "Spec_26",
+                 "Spec_29",
+                 "Spec_33",
+                 "Spec_38",
+                 "Spec_39",
+                 "Spec_40",
+                 "Spec_41",
+                 "Spec_42",
+                 "Spec_43",
+                 "Spec_47",
+                 "Spec_48",
                  "Spec_24")
   ,
   tip_endemicity_status = c(rep("endemic",14),"nonendemic"))
