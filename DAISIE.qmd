@@ -36,7 +36,7 @@ library(ape)
 
 ### Load and visualise Galapágos bird data
 
-The [dataset](data/galapagos_datalist.Rdata) of Galápagos birds includes colonisation and branching times for a total of 27 species of terrestrial birds of the Galápagos islands, distributed across 8 lineages. Some of the lineages have only 1 species, e.g. the Galápagos dove *Zenaida*. Others have radiated, including the Darwin's finch radiation (16 species) and the mockingbirds *Mimus* radiation (4 species). **Note**: the dataset we will use is slightly different from the example dataset that is included as data in the DAISIE R package.
+The dataset of Galápagos birds includes colonisation and branching times for a total of 27 species of terrestrial birds of the Galápagos islands, distributed across 8 lineages. Some of the lineages have only 1 species, e.g. the Galápagos dove *Zenaida*. Others have radiated, including the Darwin's finch radiation (16 species) and the mockingbirds *Mimus* radiation (4 species). **Note**: the dataset we will use is slightly different from the example dataset that is included as data in the DAISIE R package.
 
 #### Load Galápagos DAISIE datalist
 
@@ -70,7 +70,7 @@ View your Galápagos datalist by scrolling up and down in R. Or use function `Vi
 View(galapagos_datalist)
 ```
 
-You can find detailed information using the R documentation file:
+You can find detailed information using the R documentation file (but note that the file included in the package is slightly different than the one we are using):
 
 ```{r, results='hide'}
 ? Galapagos_datalist 
@@ -78,7 +78,7 @@ You can find detailed information using the R documentation file:
 
 To view the top of the list
 
-```{r toplist}
+```{r, echo=TRUE, results="hide"}
 galapagos_datalist[[1]]
 ```
 
@@ -86,7 +86,7 @@ This element contains the island age as well as all the mainland species that do
 
 To view just the *Mimus* colonisation:
 
-```{r mimus}
+```{r, echo=TRUE, results="hide"}
 galapagos_datalist[[4]]
 ```
 
@@ -94,7 +94,7 @@ The first element of the `$branching_times` item is the island age, followed by 
 
 Or to view just the Darwin's finches lineage:
 
-```{r finches}
+```{r, echo=TRUE, results="hide"}
 galapagos_datalist[[3]]
 ```
 
@@ -108,7 +108,9 @@ You can visualize the data in a different way using:
 DAISIE_plot_island(galapagos_datalist)
 ```
 
-The above plot shows the 8 colonisation events (independent lineages), the time of colonisation, number of species sampled in each lineage (n), number of missing species (m) and the times of cladogenetic speciation events (horizontal lines). The dashed horizontal line is the island age. Unfilled symbols indicate that the time of colonisation was set as "max-age" (not precise), that is, the colonisation time could have happened any time between the time plotted and the present. This applies for instance to lineages with stem ages older than the island age, whose age is then set to be the age of the island (as was the cases of genus *Mimus*, whose stem age is older than the island age of 4 million years).
+*Adjust your plot margins in R if necessary. E.g. using `par(mar = c(5, 3, 1, 1))`*
+
+The above plot shows the 8 colonisation events (independent lineages), the time of colonisation, number of species sampled in each lineage (n), number of missing species (m) and the times of cladogenetic speciation events (horizontal lines). The dashed horizontal line is the island age. Unfilled symbols indicate that the time of colonisation was set as "max-age" (not precise), that is, the colonisation time could have happened any time between the time plotted and the present. This applies for instance to lineages with stem ages older than the island age, whose age is then set to be the age of the island (as was the case for genus *Mimus*, whose stem age is older than the island age of 4 million years).
 
 #### Plot age versus diversity
 
@@ -150,7 +152,7 @@ Important settings of the `DAISIE_ML` function:
 
 **The code below takes a while to run.**
 
-```{r ML_DAISIE_M1, warning = TRUE, cache = TRUE}
+```{r ML_DAISIE_M1, warning = TRUE, cache = TRUE, echo = TRUE, results="hide"}
 M1_results <- DAISIE_ML(
   datalist = galapagos_datalist,
   initparsopt = c(1.5,1.1,20,0.009,1.1),
@@ -159,6 +161,9 @@ M1_results <- DAISIE_ML(
   parsfix = NULL,
   idparsfix = NULL
 )
+```
+
+```{r}
 M1_results
 ```
 
@@ -170,7 +175,7 @@ As you can see above, the value of K in M1 is very high (hundreds of thousands o
 
 The second model (M2) is just like M1, but we will fix K to be infinite. In comparison to M1, we now remove the 3rd parameter (carrying capacity) from the `initparsopt` and `idparsopt` settings. So we now have only parameters 1,2,4 and 5. We fix the parameter number 3 to `Inf` (carrying capacity K fixed to infinite):
 
-```{r ML_DAISIE_M2, warning = TRUE, cache = TRUE}
+```{r ML_DAISIE_M2, warning = TRUE, cache = TRUE, echo = TRUE, results="hide"}
 M2_results <- DAISIE_ML(
   datalist = galapagos_datalist,
   initparsopt = c(1.5,1.1,0.009,1.1),
@@ -179,6 +184,9 @@ M2_results <- DAISIE_ML(
   idparsfix = 3,
   ddmodel = 0
 )
+```
+
+```{r}
 M2_results
 ```
 
@@ -190,7 +198,7 @@ Now, it appears that the parameter of anagenesis is close to 0 in M2 (see above)
 
 The third model (M3) is like M2, but with no carrying-capacity and no anagenesis. This time we switch off the 3rd and 5th parameters (carrying-capacity and anagenesis). We fix the 3rd parameter (K) to infinite; and the 5th parameter (anagenesis) to zero:
 
-```{r ML_DAISIE_M3, warning = TRUE, cache = TRUE}
+```{r ML_DAISIE_M3, warning = TRUE, cache = TRUE, echo = TRUE, results="hide"}
 M3_results <- DAISIE_ML(
   datalist = galapagos_datalist,
   initparsopt = c(1.5,1.1,0.009),
@@ -199,10 +207,21 @@ M3_results <- DAISIE_ML(
   idparsfix = c(3,5),
   ddmodel = 0
 )
+```
+
+```{r}
 M3_results
 ```
 
 \
+
+Lets look at the results for the 3 models side by side:
+
+```{r}
+rbind(M1_results,M2_results,M3_results)
+```
+
+In the column above, `df` refers to the number of parameters.
 
 #### Select the best model using AIC
 
@@ -224,7 +243,7 @@ Fill in the values from your data in this format:
 
 `AIC_compare(c(likelihood_M1,likelihood_M2,likelihood_M3), c(n_parameters_M1,n_parameters_M2,n_parameters_M3))`.
 
-```{r AICcompare, warning=TRUE}
+```{r AICcompare, warning=TRUE, echo = TRUE, results="hide"}
 AICs <- AIC_compare(LogLik = c(M1_results$loglik,M2_results$loglik,M3_results$loglik),
                     k = c(M1_results$df,M2_results$df,M3_results$df))
 names(AICs) <- c('M1','M2','M3')
@@ -246,10 +265,11 @@ Now let's use the ML parameters we estimated from the Galápagos bird data to si
 Galapagos_sims <- DAISIE_sim(
   time = 4,
   M = 1000,
-  pars = c(1.26, 1.146, Inf, 0.005,0),
+  pars = c(1.25, 1.141, Inf, 0.005,0),
   replicates = 100,
   plot_sims = FALSE)
 ```
+
 
 #### Plot the species-through-time plots resulting from the simulations
 

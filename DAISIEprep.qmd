@@ -195,7 +195,7 @@ View(island_tbl)
 
 For example, the code below shows you the names of the species included in each lineage:
 
-```{r echo=TRUE}
+```{r, echo=TRUE, results='hide'}
 island_tbl@island_tbl$species
 ```
 
@@ -209,7 +209,7 @@ For this section, as with the previous section, the core data structure we are g
 
 This option is for cases in which a clade has been sampled in the phylogeny, and at least 1 colonisation or 1 branching time is available in the datalist, but 1 or more species from that clade were not sampled. For this example, we imagine that 2 species have not been sampled, and that we want to add them as missing species to the lineage containing species "Plant_e" that is sampled in the phylogeny. To assign two missing species to this clade we use the function `add_missing_species()` The argument `species_to_add_to` uses a representative sampled species from that island clade to work out which colonist in the `island_tbl` to assign the specified number of missing species (`num_missing_species`) to. You can find out which species are already sampled in each lineage using:
 
-```{r}
+```{r, echo=TRUE, results='hide'}
 island_tbl@island_tbl$species
 ```
 
@@ -228,7 +228,7 @@ island_tbl <- add_missing_species(
 
 The new island table now has missing species added to the lineage we wanted to:
 
-```{r}
+```{r, echo=TRUE, results='hide'}
 island_tbl@island_tbl$missing_species
 ```
 
@@ -336,7 +336,7 @@ The element also includes is the `stac`, which stands for status of colonist. Th
 
 Lastly, the type1or2 defines which macroevolutionary regime an island colonist is in. By macroevolutionary regime we mean the set of rates of colonisation, speciation and extinction for that colonist. Most applications will assume all island clades have the same regime and thus all are assigned type 1. However, if there is **a priori** expectation that one clade significantly different from the rest, e.g. the Galápagos finches amongst the other terrestrial birds of the Galápagos archipelago this clade can be set to type 2. We will not use this option in this practical.
 
-```{r}
+```{r, echo=TRUE, results='hide'}
 data_list[[2]]
 ```
 
