@@ -76,7 +76,7 @@ plot_phylod(phylod = phylod)
 
 Extract data from the phylogeny using the min algorithm
 
-```{r asr, results="hide"}
+```{r asr, echo=TRUE, results="hide"}
 island_tbl_min <- extract_island_species(
   phylod = phylod,
   extraction_method = "min"
@@ -86,7 +86,7 @@ island_tbl_min
 
 Extract data from the phylogeny using the ancestral state algorithm
 
-```{r}
+```{r, echo=TRUE, results="hide"}
 phylod <- add_asr_node_states(phylod = phylod, asr_method = "mk")
 plot_phylod(phylod = phylod)
 island_tbl_asr <- extract_island_species(
@@ -179,8 +179,12 @@ M2 <- DAISIE_ML(
   idparsfix = 3,
   ddmodel=0
 )
+```
+
+```{r}
 M2
 ```
+
 
 Fit model with no anagenesis (optional)
 
@@ -193,8 +197,12 @@ M3 <- DAISIE_ML(
   idparsfix = c(3,5),
   ddmodel=0
 )
+```
+
+```{r}
 M3
 ```
+
 
 Save model results in a table
 
