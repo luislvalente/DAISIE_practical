@@ -178,55 +178,5 @@
     "crumbs": [
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Insula beetles exercise</span>"
     ]
-  },
-  {
-    "objectID": "answers.html",
-    "href": "answers.html",
-    "title": "8  Answers",
-    "section": "",
-    "text": "8.1 Example of how to extract data for Jamaica species from the Insula tree, add missing species, fit DAISIE models and run simulations.\nA lot of the analyses here could be done in different ways, these are just options of how the exercise could be done.",
-    "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Answers</span>"
-    ]
-  },
-  {
-    "objectID": "answers.html#sec-answers",
-    "href": "answers.html#sec-answers",
-    "title": "8  Answers",
-    "section": "",
-    "text": "8.1.1 Load required packages\n\nrm(list = ls())\nlibrary(ape)\nlibrary(DAISIEprep)\nlibrary(DAISIE)\n\n\n\n8.1.2 Load tree\n\nInsula_tree &lt;- read.nexus(\"data/Insula.tre\")\n\nVisualise tree (easier to use PearTree!)\n\nplot(Insula_tree)",
-    "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Answers</span>"
-    ]
-  },
-  {
-    "objectID": "answers.html#prepare-data-using-daisieprep",
-    "href": "answers.html#prepare-data-using-daisieprep",
-    "title": "8  Answers",
-    "section": "8.2 Prepare data using DAISIEprep",
-    "text": "8.2 Prepare data using DAISIEprep\nLook in the checklist to see which species occur on Jamaica. Specify tips corresponding to Jamaica species by specifying that they are endemic and/or non-endemic to the island:\n\nisland_species &lt;- data.frame(\n  tip_labels = c(\"Spec_9\",\n                 \"Spec_19\",\n                 \"Spec_25\",\n                 \"Spec_26\",\n                 \"Spec_29\",\n                 \"Spec_33\",\n                 \"Spec_38\",\n                 \"Spec_39\",\n                 \"Spec_40\",\n                 \"Spec_41\",\n                 \"Spec_42\",\n                 \"Spec_43\",\n                 \"Spec_47\",\n                 \"Spec_48\",\n                 \"Spec_24\")\n  ,\n  tip_endemicity_status = c(rep(\"endemic\",14),\"nonendemic\"))\n\nAssign island endemicity status to all species in the dataset (including the non-Jamaican species)\n\nendemicity_status &lt;- create_endemicity_status(\n  phylo = Insula_tree,\n  island_species = island_species\n)\n\nAdd endemicity status to the phylogeny\n\nphylod &lt;- phylobase::phylo4d(Insula_tree, endemicity_status)\n\nVisualize this on the tree\n\nplot_phylod(phylod = phylod)\n\n\n\n\n\n\n\n\nExtract data from the phylogeny using the min algorithm\n\nisland_tbl_min &lt;- extract_island_species(\n  phylod = phylod,\n  extraction_method = \"min\"\n)\nisland_tbl_min\n\nExtract data from the phylogeny using the ancestral state algorithm\n\nphylod &lt;- add_asr_node_states(phylod = phylod, asr_method = \"mk\")\n\nWarning in add_asr_node_states(phylod = phylod, asr_method = \"mk\"): Mk asr\nmethod selected but rate model not supplied assuming equal-rates (ER)\n\nplot_phylod(phylod = phylod)\n\n\n\n\n\n\n\nisland_tbl_asr &lt;- extract_island_species(\n  phylod = phylod,\n  extraction_method = \"asr\"\n)\nisland_tbl_asr\n\nCompare 2 options:\n\nall.equal(island_tbl_min,island_tbl_asr)\n\n[1] TRUE\n\n\nAs you can see, the results of the 2 extractions (min and asr) are exactly the same in this case, so we can use either for the subsequent analyses.\n\n8.2.1 Add missing species\nAdd missing species “Spec_51”, which is not closely related to any species\n\nisland_tbl &lt;- island_tbl_min\nisland_tbl &lt;- add_island_colonist(\n  island_tbl = island_tbl,\n  clade_name = \"Spec_51\",\n  status = \"endemic\",\n  missing_species = 0,\n  col_time = NA_real_,\n  col_max_age = FALSE,\n  branching_times = NA_real_,\n  min_age = NA_real_,\n  clade_type = 1,\n  species = \"Spec_51\"\n)\n\nAn alternative is to set the colonisation time to be younger than the mainland clade it is related to, by setting col_time to the age you choose and setting col_max_age=TRUE to tell DAISIE that is a maximum age for colonisation.\nAdd missing species Spec_52, closely related to Spec_42\n\nisland_tbl &lt;- add_missing_species(\n  island_tbl = island_tbl,\n  num_missing_species = 1, \n  species_to_add_to = \"Spec_42\"\n)\n\nCreate DAISIE datalist\n\ninsula_data_list &lt;- create_daisie_data(\n  data = island_tbl,\n  island_age = 5,\n  num_mainland_species = 1000,\n  precise_col_time = TRUE\n)",
-    "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Answers</span>"
-    ]
-  },
-  {
-    "objectID": "answers.html#fit-daisie-models-to-data",
-    "href": "answers.html#fit-daisie-models-to-data",
-    "title": "8  Answers",
-    "section": "8.3 Fit DAISIE models to data",
-    "text": "8.3 Fit DAISIE models to data\nFit model with 5 parameters\n\nM1 &lt;- DAISIE_ML(\n  datalist = insula_data_list,\n  initparsopt = c(1.5,1.1,20,0.009,1.1),\n  ddmodel = 11,\n  idparsopt = 1:5,\n  parsfix = NULL,\n  idparsfix = NULL\n)\n\n\nM1\n\n  lambda_c       mu        K      gamma     lambda_a    loglik df conv\n1 8.025947 7.231271 16.47932 0.01017329 1.017602e-12 -39.41726  5    0\n\n\nFit model with no carrying capacity (optional)\n\nM2 &lt;- DAISIE_ML(\n  datalist = insula_data_list,\n  initparsopt = c(1.5,1.1,0.009,1.1),\n  idparsopt = c(1,2,4,5),\n  parsfix = Inf,\n  idparsfix = 3,\n  ddmodel=0\n)\n\n\nM2\n\n  lambda_c      mu   K      gamma lambda_a    loglik df conv\n1 5.905005 7.82406 Inf 0.02523768 3.195229 -37.10743  4    0\n\n\nFit model with no anagenesis (optional)\n\nM3 &lt;- DAISIE_ML(\n  datalist = insula_data_list,\n  initparsopt = c(1.5,1.1,0.009),\n  idparsopt = c(1,2,4),\n  parsfix = c(Inf,0),\n  idparsfix = c(3,5),\n  ddmodel=0\n)\n\n\nM3\n\n  lambda_c       mu   K      gamma lambda_a    loglik df conv\n1 6.742238 8.745647 Inf 0.02748288        0 -37.30009  3    0\n\n\nSave model results in a table\n\nmodel_results &lt;- rbind(M1,M2,M3)\nmodel_results\n\n  lambda_c       mu        K      gamma     lambda_a    loglik df conv\n1 8.025947 7.231271 16.47932 0.01017329 1.017602e-12 -39.41726  5    0\n2 5.905005 7.824060      Inf 0.02523768 3.195229e+00 -37.10743  4    0\n3 6.742238 8.745647      Inf 0.02748288 0.000000e+00 -37.30009  3    0\n\n\nCreate AIC function for model comparison\n\nAIC_compare &lt;- function(LogLik,k){\n  aic &lt;- (2 * k) - (2 * LogLik)\n  return(aic)\n}\n\nCompute AIC for all the models\n\nAICs &lt;- AIC_compare(c(M1$loglik,M2$loglik,M3$loglik),c(M1$df,M2$df,M3$df))\nnames(AICs) &lt;- c('M1','M2','M3')\nAICs\n\n      M1       M2       M3 \n88.83453 82.21485 80.60018 \n\n\nIn this case, the preferred model is M3.",
-    "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Answers</span>"
-    ]
-  },
-  {
-    "objectID": "answers.html#simulate-islands-based-on-parameters-from-preferred-model",
-    "href": "answers.html#simulate-islands-based-on-parameters-from-preferred-model",
-    "title": "8  Answers",
-    "section": "8.4 Simulate islands based on parameters from preferred model",
-    "text": "8.4 Simulate islands based on parameters from preferred model\nRun simulations\n\nInsula_sims &lt;- DAISIE_sim(\n  time = 5,\n  M = 1000,\n  pars = as.numeric(M3[1:5]),\n  replicates = 100,\n  verbose = 1,\n  plot_sims = FALSE)\n\nPlot simulations\n\nDAISIE_plot_sims(Insula_sims)\n\n\n\n\n\n\n\n\nIt looks like Insula diversity in the island of Jamaica is at a dynamic equilibrium.\nTo answer the last question, play around with different parameter settings in the simulation code. Be creative.",
-    "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Answers</span>"
-    ]
   }
 ]
