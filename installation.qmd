@@ -7,7 +7,7 @@ author: Luis Valente
 
 - [R](https://www.r-project.org)
 
-- [Rstudio](https://posit.co/download/rstudio-desktop/)
+- [Rstudio](https://docs.posit.co/ide/user/download.html)
 
 - [PearTree](https://peartree.live/) Installation not essential - you can use the internet browser version; or if you prefer you can download the [Desktop version](https://github.com/artic-network/peartree/releases)
 
