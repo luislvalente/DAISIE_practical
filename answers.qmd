@@ -22,7 +22,7 @@ library(DAISIE)
 Insula_tree <- read.nexus("data/Insula.tre")
 ```
 
-Visualise tree (easier to use Figtree!)
+Visualise tree (easier to use PearTree!)
 
 ```{r}
 plot(Insula_tree)
@@ -76,7 +76,7 @@ plot_phylod(phylod = phylod)
 
 Extract data from the phylogeny using the min algorithm
 
-```{r}
+```{r asr, results="hide"}
 island_tbl_min <- extract_island_species(
   phylod = phylod,
   extraction_method = "min"
@@ -154,7 +154,6 @@ insula_data_list <- create_daisie_data(
 Fit model with 5 parameters
 
 ```{r M1, cache=TRUE, results="hide"}
-#| include: false
 M1 <- DAISIE_ML(
   datalist = insula_data_list,
   initparsopt = c(1.5,1.1,20,0.009,1.1),
@@ -171,8 +170,7 @@ M1
 
 Fit model with no carrying capacity (optional)
 
-```{r M2, message=FALSE, warning=FALSE, cache=TRUE}
-
+```{r M2, cache=TRUE, results="hide"}
 M2 <- DAISIE_ML(
   datalist = insula_data_list,
   initparsopt = c(1.5,1.1,0.009,1.1),
@@ -186,7 +184,7 @@ M2
 
 Fit model with no anagenesis (optional)
 
-```{r M3, message=FALSE, warning=FALSE, cache=TRUE}
+```{r M3, cache=TRUE, results="hide"}
 M3 <- DAISIE_ML(
   datalist = insula_data_list,
   initparsopt = c(1.5,1.1,0.009),

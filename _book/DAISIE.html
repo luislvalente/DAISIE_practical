@@ -369,6 +369,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Insula beetles exercise</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Answers</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -563,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fit-model-with-no-carrying-capacity-m2" class="level4" data-number="6.1.4.2">
 <h4 data-number="6.1.4.2" class="anchored" data-anchor-id="fit-model-with-no-carrying-capacity-m2"><span class="header-section-number">6.1.4.2</span> Fit model with no carrying-capacity (M2)</h4>
-<p>As you can see above, the value of K in M1 is very high (hundreds of thousands of species). This suggest that there may be no upper bound to diversity (so K is in fact infinite). So let’s try a model without K as a free parameter.</p>
+<p>As you can see above, the value of K in M1 is very high (hundreds of thousands of species). This suggests that there may be no upper bound to diversity (so K is in fact infinite). So let’s try a model without K as a free parameter.</p>
 <p>The second model (M2) is just like M1, but we will fix K to be infinite. In comparison to M1, we now remove the 3rd parameter (carrying capacity) from the <code>initparsopt</code> and <code>idparsopt</code> settings. So we now have only parameters 1,2,4 and 5. We fix the parameter number 3 to <code>Inf</code> (carrying capacity K fixed to infinite):</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>M2_results <span class="ot">&lt;-</span> <span class="fu">DAISIE_ML</span>(</span>
