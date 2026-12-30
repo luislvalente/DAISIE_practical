@@ -548,11 +548,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 data-number="5.2.5" class="anchored" data-anchor-id="extract-data-using-daisieprep"><span class="header-section-number">5.2.5</span> Extract data using DAISIEprep</h3>
 <p>Now that we can see the tips that are present on the island, we can extract them to form our island community data set that can be used in the DAISIE R package to fit likelihood models of island colonisation and diversification.</p>
 <p>Before we extract species, we first create an object to store all of the island colonists’ information. This uses the <code>island_tbl</code> class introduced in this package (DAISIEprep). This <code>island_tbl</code> object can then easily be converted to a DAISIE data list using the function <code>create_daisie_data</code> (more information on this below).</p>
+<p>View what an empty <code>island_tbl</code> object looks like:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>island_tbl <span class="ot">&lt;-</span> <span class="fu">island_tbl</span>()</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>island_tbl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>We can see that this is an object containing an empty data frame. In order to fill this data frame with information on the island colonisation and diversification events we can run:</p>
+<p>We can see that this is an object containing an empty data frame.</p>
+<p>In order to automatically create an <code>island_tbl</code> object with information on the island colonisation and diversification events based on a phylogeny, we can run the code below (note, in the example below we create an <code>island_tbl</code> object with a different name as in the example above):</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>island_tbl_min <span class="ot">&lt;-</span> <span class="fu">extract_island_species</span>(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">phylod =</span> phylod,</span>
