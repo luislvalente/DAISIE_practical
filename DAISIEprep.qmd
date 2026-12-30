@@ -130,13 +130,15 @@ Now that we can see the tips that are present on the island, we can extract them
 
 Before we extract species, we first create an object to store all of the island colonists' information. This uses the `island_tbl` class introduced in this package (DAISIEprep). This `island_tbl` object can then easily be converted to a DAISIE data list using the function `create_daisie_data` (more information on this below).
 
+View what an empty `island_tbl` object looks like:
 ```{r, echo=TRUE, results='hide'}
 island_tbl <- island_tbl()
 island_tbl
 ```
 
-We can see that this is an object containing an empty data frame. In order to fill this data frame with information on the island colonisation and diversification events we can run:
+We can see that this is an object containing an empty data frame. 
 
+In order to automatically create an `island_tbl` object  with information on the island colonisation and diversification events based on a phylogeny, we can run the code below (note, in the example below we create an `island_tbl` object with a different name as in the example above):
 ```{r, echo=TRUE, results='hide'}
 island_tbl_min <- extract_island_species(
   phylod = phylod,
